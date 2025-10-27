@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f8fafc;
+  }
+  
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .slide-element {
+    @apply border-2 border-transparent hover:border-blue-300 focus:border-blue-500 focus:outline-none transition-colors duration-200 cursor-move;
+  }
+  
+  .slide-element.selected {
+    @apply border-blue-500;
+  }
+  
+  .toolbar-button {
+    @apply px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200;
+  }
+  
+  .toolbar-button.active {
+    @apply bg-blue-600 text-white border-blue-600 hover:bg-blue-700;
+  }
+  
+  .slide-thumbnail {
+    @apply bg-white border-2 border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 cursor-pointer;
+  }
+  
+  .slide-thumbnail.active {
+    @apply border-blue-500 shadow-md;
+  }
+  
+  .slide-canvas {
+    @apply bg-white border border-gray-200 rounded-lg shadow-sm;
+    aspect-ratio: 16/9;
+  }
+  
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+  }
+  
+  .modal-content {
+    @apply bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-auto;
+  }
+}
+
+/* Presentation mode styles */
+.presentation-mode {
+  @apply fixed inset-0 bg-black z-50 flex items-center justify-center;
+}
+
+.presentation-slide {
+  @apply w-full h-full flex items-center justify-center;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
